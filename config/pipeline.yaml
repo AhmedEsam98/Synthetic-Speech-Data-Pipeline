@@ -1,0 +1,103 @@
+# Synthetic Speech Data Pipeline — Configuration
+# All tunable parameters live here; no magic numbers in source code.
+
+pipeline:
+  name: "SSDP-EgyptianArabic"
+  version: "1.0.0"
+  seed: 42
+
+# ── Stage 1: Prompt Generation ──────────────────────────────────────────────
+prompt_generation:
+  provider: "groq"
+  model: "llama3-70b-8192"           # Groq model
+  total_prompts: 200                          # Total target prompt count
+  batch_size: 15                              # Prompts per API call
+  max_tokens_per_batch: 2000
+  output_file: "data/raw_text/prompts.jsonl"
+  manifest_file: "data/raw_text/manifest.json"
+
+  # Domain distribution (must sum to 1.0)
+  domains:
+    everyday_conversation: 0.25    # Greetings, small talk, family, daily routines
+    commerce_and_services: 0.15    # Shopping, bargaining, orders, complaints
+    transport_and_navigation: 0.10 # Directions, taxis, metro, traffic
+    food_and_restaurants: 0.10     # Ordering, recipes, street food
+    news_and_current_events: 0.10  # Headlines, announcements (Egyptian context)
+    health_and_medical: 0.10       # Symptoms, pharmacy, appointments
+    entertainment_and_culture: 0.10 # TV, music, football, cinema
+    education_and_work: 0.10       # School, office, instructions
+
+  # Length distribution
+  length_distribution:
+    short:   { min_words: 3,  max_words: 8,  ratio: 0.25 }   # Short utterances
+    medium:  { min_words: 9,  max_words: 20, ratio: 0.50 }   # Core training length
+    long:    { min_words: 21, max_words: 40, ratio: 0.25 }   # Longer sentences
+
+  # Egyptian Arabic dialect requirements (injected into system prompt)
+  dialect_notes: >
+    Use Egyptian Arabic (العامية المصرية) exclusively — not Modern Standard Arabic.
+    Include authentic features: ق→أ substitution (e.g. قلب→'الب), ج→ج or ج→ج Egyptian style,
+    colloquial verb forms (بيروح، هيجي، اتكلم), common fillers (يعني، بس، عشان، طب),
+    Egyptian-specific vocabulary (عربية for car, أوضة for room, عيل for kid),
+    and natural code-switching with common loanwords (موبايل، كمبيوتر، أوكي).
+    Avoid fusha (فصحى) constructions.
+
+# ── Stage 2: TTS Synthesis ───────────────────────────────────────────────────
+tts:
+  provider: "edge_tts"                            # "gtts" | "elevenlabs" | "azure"
+  language_code: "ar"                         # gTTS language tag
+  slow_mode: false
+  output_dir: "data/audio"
+  format: "wav"                               # Convert from mp3 to wav for training
+  sample_rate: 16000                          # 16kHz — standard for STT training
+  channels: 1                                 # Mono
+  batch_size: 10                              # Parallel synthesis workers
+  retry_attempts: 3
+  retry_delay_seconds: 2
+  checkpoint_file: "data/audio/.checkpoint.json"
+  manifest_file: "data/audio/manifest.json"
+
+  # Provider-specific settings (used when provider != gtts)
+  elevenlabs:
+    api_key_env: "ELEVENLABS_API_KEY"
+    voice_id: "arabic_voice_id"               # Replace with actual voice ID
+    model: "eleven_multilingual_v2"
+    stability: 0.5
+    similarity_boost: 0.75
+
+  azure:
+    api_key_env: "AZURE_SPEECH_KEY"
+    region_env: "AZURE_SPEECH_REGION"
+    voice_name: "ar-EG-SalmaNeural"           # Native Egyptian Arabic neural voice
+    output_format: "riff-16khz-16bit-mono-pcm"
+
+# ── Stage 3: Review ───────────────────────────────────────────────────────────
+review:
+  input_manifest: "data/audio/manifest.json"
+  output_file: "data/reviewed/reviewed.jsonl"
+  ui_output: "data/reviewed/review_ui.html"
+  auto_quality:
+    enabled: true
+    min_duration_seconds: 0.5
+    max_duration_seconds: 30.0
+    min_audio_rms: 100                        # Silence detection threshold
+    flag_on_fail: true                        # Flag (don't auto-reject) on quality fail
+
+# ── Stage 4: Export ───────────────────────────────────────────────────────────
+export:
+  input_file: "data/reviewed/reviewed.jsonl"
+  output_dir: "data/export"
+  format: "huggingface"                       # "huggingface" | "mozilla_common_voice"
+  split_ratios:
+    train: 0.80
+    validation: 0.10
+    test: 0.10
+  audio_subdir: "audio"
+  metadata_filename: "metadata.jsonl"         # HuggingFace AudioFolder convention
+  include_quality_scores: true
+
+# ── Logging ──────────────────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  log_file: "logs/pipeline.log"

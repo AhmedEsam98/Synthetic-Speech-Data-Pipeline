@@ -1,0 +1,15 @@
+# Core
+pyyaml>=6.0
+requests>=2.31.0
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+
+# Stage 1 — Text generation (free)
+groq>=0.4.2
+
+# Stage 2 — TTS (free, no key needed)
+edge-tts>=7.0.0
+pydub>=0.25.1
+
+# Testing
+pytest>=7.0.0

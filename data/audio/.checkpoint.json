@@ -1,0 +1,132 @@
+{
+  "completed": [
+    "28c1bf0d",
+    "006931f7",
+    "9abf8af8",
+    "56612c41",
+    "fb894aee",
+    "ffe877cc",
+    "bfb43842",
+    "f994e8d6",
+    "8d1cf24c",
+    "db7d5599",
+    "d6095aff",
+    "4c1c3f69",
+    "1777eeec",
+    "6e5d68ca",
+    "c42defed",
+    "858ba68a",
+    "2a28611f",
+    "b05cf75d",
+    "6e52b4d7",
+    "cddf1a57",
+    "779b2548",
+    "b15f939d",
+    "cc6c4951",
+    "f75f3922",
+    "ced92bb1"
+  ],
+  "failed": [],
+  "meta": {
+    "28c1bf0d": {
+      "wav": "data\\audio\\28c1bf0d.wav",
+      "duration": 15.936
+    },
+    "006931f7": {
+      "wav": "data\\audio\\006931f7.wav",
+      "duration": 15.456
+    },
+    "9abf8af8": {
+      "wav": "data\\audio\\9abf8af8.wav",
+      "duration": 15.552
+    },
+    "56612c41": {
+      "wav": "data\\audio\\56612c41.wav",
+      "duration": 15.72
+    },
+    "fb894aee": {
+      "wav": "data\\audio\\fb894aee.wav",
+      "duration": 16.944
+    },
+    "ffe877cc": {
+      "wav": "data\\audio\\ffe877cc.wav",
+      "duration": 16.608
+    },
+    "bfb43842": {
+      "wav": "data\\audio\\bfb43842.wav",
+      "duration": 16.824
+    },
+    "f994e8d6": {
+      "wav": "data\\audio\\f994e8d6.wav",
+      "duration": 17.472
+    },
+    "8d1cf24c": {
+      "wav": "data\\audio\\8d1cf24c.wav",
+      "duration": 16.992
+    },
+    "db7d5599": {
+      "wav": "data\\audio\\db7d5599.wav",
+      "duration": 17.304
+    },
+    "d6095aff": {
+      "wav": "data\\audio\\d6095aff.wav",
+      "duration": 16.848
+    },
+    "4c1c3f69": {
+      "wav": "data\\audio\\4c1c3f69.wav",
+      "duration": 16.368
+    },
+    "1777eeec": {
+      "wav": "data\\audio\\1777eeec.wav",
+      "duration": 16.656
+    },
+    "6e5d68ca": {
+      "wav": "data\\audio\\6e5d68ca.wav",
+      "duration": 18.456
+    },
+    "c42defed": {
+      "wav": "data\\audio\\c42defed.wav",
+      "duration": 18.504
+    },
+    "858ba68a": {
+      "wav": "data\\audio\\858ba68a.wav",
+      "duration": 18.312
+    },
+    "2a28611f": {
+      "wav": "data\\audio\\2a28611f.wav",
+      "duration": 16.608
+    },
+    "b05cf75d": {
+      "wav": "data\\audio\\b05cf75d.wav",
+      "duration": 16.2
+    },
+    "6e52b4d7": {
+      "wav": "data\\audio\\6e52b4d7.wav",
+      "duration": 16.416
+    },
+    "cddf1a57": {
+      "wav": "data\\audio\\cddf1a57.wav",
+      "duration": 17.544
+    },
+    "779b2548": {
+      "wav": "data\\audio\\779b2548.wav",
+      "duration": 17.184
+    },
+    "b15f939d": {
+      "wav": "data\\audio\\b15f939d.wav",
+      "duration": 17.352
+    },
+    "cc6c4951": {
+      "wav": "data\\audio\\cc6c4951.wav",
+      "duration": 16.92
+    },
+    "f75f3922": {
+      "wav": "data\\audio\\f75f3922.wav",
+      "duration": 16.512
+    },
+    "ced92bb1": {
+      "wav": "data\\audio\\ced92bb1.wav",
+      "duration": 16.776
+    }
+  }
+}

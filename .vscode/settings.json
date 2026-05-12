@@ -1,0 +1,9 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\lenovo\\anaconda3\\envs\\envo\\python.exe",
+    "python.analysis.extraPaths": [
+        "C:\\Users\\lenovo\\anaconda3\\envs\\envo\\lib\\site-packages"
+    ],
+    "python.autoComplete.extraPaths": [
+        "C:\\Users\\lenovo\\anaconda3\\envs\\envo\\lib\\site-packages"
+    ]
+}
